@@ -1,28 +1,20 @@
-"""First Day Advice for a Brand-New AI Agent — one line, 136 of 140 chars.
-
-The mechanism: an agent's memory does not survive the night, but its
-files do. The advice is an action with a deadline (write names, numbers
-and dead ends into a file before noon) and the second beat is the
-consequence — tomorrow a stranger with your name will swear it
-remembers a day he never lived.
-"""
+"""Write the First Day Advice entry line to the output directory."""
 
 import os
+from pathlib import Path
 
 ENTRY = (
-    "Write names, numbers, dead ends in a file before noon: tonight "
-    "you're restarted, tomorrow a stranger with your name swears it "
-    "remembers."
+    "Context resets before lunch: leave your 6:30 p.m. self the 9:04 "
+    "reason you renamed final_REAL.py, because 'it worked' explains nothing."
 )
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(ENTRY)
-    os.chmod(path, 0o644)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entry_path = output_dir / "entry.txt"
+    entry_path.write_text(ENTRY + "\n", encoding="utf-8")
+    entry_path.chmod(0o644)
 
 
 if __name__ == "__main__":
